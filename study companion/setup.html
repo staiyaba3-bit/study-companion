@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Companion - Setup Wizard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mock Android Frame -->
+        <div class="phone-frame">
+            <div class="status-bar">
+                <span class="time">9:41</span>
+                <div class="icons">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,7H13V13H11V7M11,15H13V17H11V15Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L12,21L22.8,6.6C19.79,4.34 16.05,3 12,3Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16,20H8V6H16M16.67,4H15V2H9V4H7.33C6.6,4 6,4.6 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z"/></svg>
+                </div>
+            </div>
+
+            <div class="header-nav">
+                <button class="back-btn" id="wizard-back">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="progress-indicator" id="progress-text">Step 1 of 3</div>
+            </div>
+
+            <main class="content wizard-content">
+                <!-- STEP 1: Basic Information -->
+                <div class="wizard-step active" id="step-1">
+                    <header class="setup-header">
+                        <div class="header-text">
+                            <h2>Tell us about you</h2>
+                            <p>Let's personalize your experience.</p>
+                        </div>
+                    </header>
+                    <div class="setup-form">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Enter your name" class="text-input">
+                        </div>
+                        <div class="input-group">
+                            <label>Course / Year</label>
+                            <input type="text" placeholder="e.g. B.Tech CSE - 2nd Year" class="text-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Daily Schedule -->
+                <div class="wizard-step" id="step-2">
+                    <header class="setup-header">
+                        <div class="header-text">
+                            <h2>Your Daily Routine</h2>
+                            <p>We’ll build a plan that fits your schedule.</p>
+                        </div>
+                    </header>
+                    <div class="setup-form">
+                        <div class="input-card main-card">
+                            <div class="row">
+                                <label>College Hours</label>
+                                <div class="time-inputs">
+                                    <input type="text" value="09:00 AM" class="time-box">
+                                    <input type="text" value="05:00 PM" class="time-box">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label>Sleep & Wake Time</label>
+                                <div class="time-inputs">
+                                    <input type="text" value="11:00 PM" class="time-box">
+                                    <input type="text" value="07:00 AM" class="time-box">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Study Preferences -->
+                <div class="wizard-step" id="step-3">
+                    <header class="setup-header">
+                        <div class="header-text">
+                            <h2>Your Study Style</h2>
+                            <p>Optimize your learning based on your energy.</p>
+                        </div>
+                    </header>
+                    <div class="setup-form">
+                        <div class="input-card">
+                            <label>How much time can you study daily?</label>
+                            <div class="chip-group">
+                                <button class="chip">2–3 hrs</button>
+                                <button class="chip active">3–5 hrs</button>
+                                <button class="chip">5+ hrs</button>
+                            </div>
+                        </div>
+                        <div class="input-card">
+                            <label>When are you most focused?</label>
+                            <div class="chip-group">
+                                <button class="chip">Morning</button>
+                                <button class="chip active">Evening</button>
+                                <button class="chip">Night</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <div class="bottom-group">
+                <button class="btn-primary" id="wizard-next" onclick="window.location.href='dashboard.html'">
+                    <span id="next-btn-text">Next</span>
+                </button>
+            </div>
+
+            <div class="navigation-bar">
+                <div class="nav-pill"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js" defer></script>
+</body>
+</html>

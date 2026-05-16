@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mock Android Frame -->
+        <div class="phone-frame">
+            <div class="status-bar">
+                <span class="time" id="dash-clock-global">9:41</span>
+                <div class="icons">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,7H13V13H11V7M11,15H13V17H11V15Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L12,21L22.8,6.6C19.79,4.34 16.05,3 12,3Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16,20H8V6H16M16.67,4H15V2H9V4H7.33C6.6,4 6,4.6 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z"/></svg>
+                </div>
+            </div>
+
+            <!-- STEP 1: WELCOME SCREEN -->
+            <div id="step-1" class="screen">
+                <main class="content">
+                    <section class="greeting">
+                        <h1>Good Morning, Akshat! 👋</h1>
+                        <p>Let's plan your day, learn better and achieve your goals together.</p>
+                    </section>
+
+                    <section class="illustration">
+                        <div class="image-wrapper">
+                            <img src="assets/illustration.png" alt="Student studying with AI">
+                            <div class="glow-bg"></div>
+                        </div>
+                    </section>
+                </main>
+
+                <div class="bottom-group">
+                    <section class="actions">
+                        <button id="start-btn" class="btn-primary">
+                            <span>Let's Get Started</span>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </section>
+
+                    <section class="motivation">
+                        <div class="motivation-card">
+                            <div class="card-bg-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C10.3 14.3 8.3 11.7 8.3 11.7L2 20h20l-8-14z"/></svg>
+                            </div>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+                            </div>
+                            <p>“Discipline today, Success tomorrow.”</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- STEP 2: SETUP WIZARD -->
+            <div id="step-2" class="screen hidden">
+                <div class="header-nav">
+                    <button class="back-btn" id="step2-back">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <div class="progress-indicator" id="progress-text">Step 1 of 3</div>
+                </div>
+
+                <main class="content wizard-content">
+                    <!-- SUB-STEP 1: Basic Information -->
+                    <div class="wizard-step active" id="sub-step-1">
+                        <header class="setup-header">
+                            <div class="header-text">
+                                <h2>Tell us about you</h2>
+                                <p>Let's personalize your experience.</p>
+                            </div>
+                        </header>
+                        <div class="setup-form">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Enter your name" class="text-input required-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Course / Year</label>
+                                <input type="text" placeholder="e.g. B.Tech CSE - 2nd Year" class="text-input required-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-STEP 2: Daily Schedule -->
+                    <div class="wizard-step" id="sub-step-2" style="display: none;">
+                        <header class="setup-header">
+                            <div class="header-text">
+                                <h2>Your Daily Routine</h2>
+                                <p>We’ll build a plan that fits your schedule.</p>
+                            </div>
+                        </header>
+                        <div class="setup-form">
+                            <div class="input-card main-card">
+                                <div class="row">
+                                    <label>College Hours</label>
+                                    <div class="time-inputs">
+                                        <input type="text" value="09:00 AM" class="time-box required-input">
+                                        <input type="text" value="05:00 PM" class="time-box required-input">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <label>Sleep & Wake Time</label>
+                                    <div class="time-inputs">
+                                        <input type="text" value="11:00 PM" class="time-box required-input">
+                                        <input type="text" value="07:00 AM" class="time-box required-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-STEP 3: Study Preferences -->
+                    <div class="wizard-step" id="sub-step-3" style="display: none;">
+                        <header class="setup-header">
+                            <div class="header-text">
+                                <h2>Your Study Style</h2>
+                                <p>Optimize your learning based on your energy.</p>
+                            </div>
+                        </header>
+                        <div class="setup-form">
+                            <div class="input-card">
+                                <label>How much time can you study daily?</label>
+                                <div class="chip-group">
+                                    <button class="chip">2–3 hrs</button>
+                                    <button class="chip active">3–5 hrs</button>
+                                    <button class="chip">5+ hrs</button>
+                                </div>
+                            </div>
+                            <div class="input-card">
+                                <label>When are you most focused?</label>
+                                <div class="chip-group">
+                                    <button class="chip">Morning</button>
+                                    <button class="chip active">Evening</button>
+                                    <button class="chip">Night</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <div class="bottom-group">
+                    <button class="btn-primary" id="next-step-2">
+                        <span id="next-btn-text">Next</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: SUBJECT SELECTION -->
+            <div id="step-3" class="screen hidden">
+                <div class="header-nav">
+                    <button class="back-btn" id="step3-back">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </button>
+                </div>
+
+                <header class="setup-header fixed-header">
+                    <div class="header-text">
+                        <h2>Add Your Subjects</h2>
+                        <p>Let’s personalize your study plan.</p>
+                    </div>
+                </header>
+
+                <main class="content subjects-content">
+                    <div id="subjects-list">
+                        <!-- Subject Card Template -->
+                        <div class="input-card subject-card">
+                            <div class="input-group">
+                                <label>Subject Name</label>
+                                <input type="text" placeholder="e.g. DSA, Coding, Theory" class="text-input">
+                            </div>
+
+                            <div class="chip-section">
+                                <label>Time per day</label>
+                                <div class="chip-group">
+                                    <button class="chip">30 min</button>
+                                    <button class="chip active">1 hr</button>
+                                    <button class="chip">1.5 hr</button>
+                                    <button class="chip">2 hr</button>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <label>Difficulty</label>
+                                <div class="chip-group">
+                                    <button class="chip">Easy</button>
+                                    <button class="chip active">Medium</button>
+                                    <button class="chip">Hard</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary" id="add-subject-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                        <span>Add Subject</span>
+                    </button>
+                </main>
+
+                <div class="bottom-group">
+                    <button class="btn-primary" id="finish-setup">
+                        <span>Finish Setup</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4: DASHBOARD -->
+            <div id="step-4" class="screen hidden">
+                <main class="content dashboard-content">
+                    <!-- HEADER -->
+                    <header class="dashboard-header">
+                        <div class="header-text">
+                            <h2>Good Evening, Akshat 👋</h2>
+                            <p>Here's your plan for today</p>
+                        </div>
+                        <button class="edit-link" id="edit-plan-dashboard">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            <span>Edit Plan</span>
+                        </button>
+                    </header>
+
+                    <!-- MISSED DAY BANNER SLOT -->
+                    <div id="missed-banner-slot"></div>
+
+                    <!-- ROW: STREAK + OVERVIEW -->
+                    <div class="dash-top-row">
+                        <div class="dash-mini-card streak-card">
+                            <span class="dash-mini-icon">🔥</span>
+                            <span class="dash-mini-value" id="streak-count">0</span>
+                            <span class="dash-mini-label">Day Streak</span>
+                        </div>
+                        <div class="dash-mini-card">
+                            <span class="dash-mini-icon">✅</span>
+                            <span class="dash-mini-value" id="completed-count">0</span>
+                            <span class="dash-mini-label">Done Today</span>
+                        </div>
+                        <div class="dash-mini-card">
+                            <span class="dash-mini-icon">📚</span>
+                            <span class="dash-mini-value" id="pending-count">0</span>
+                            <span class="dash-mini-label">Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- PROGRESS BAR -->
+                    <div class="overview-card" style="margin-bottom:18px;">
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="dash-progress-fill" style="width:0%"></div>
+                        </div>
+                        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:right;" id="dash-progress-label">0% complete today</p>
+                    </div>
+
+                    <!-- SUBJECT PROGRESS -->
+                    <section class="dash-section" id="subject-progress-section">
+                        <h3 class="dash-section-title">📊 Subject Progress</h3>
+                        <div id="subject-progress-list">
+                            <p class="dash-empty-msg">Complete a test to see progress.</p>
+                        </div>
+                    </section>
+
+                    <!-- WEAK TOPICS -->
+                    <section class="dash-section" id="weak-topics-section">
+                        <h3 class="dash-section-title">⚠️ Needs Revision</h3>
+                        <div id="weak-topics-list">
+                            <p class="dash-empty-msg">No weak topics detected yet.</p>
+                        </div>
+                    </section>
+
+                    <!-- QUICK REVISION CTA -->
+                    <div class="rev-cta-card" id="dash-rev-cta">
+                        <div class="rev-cta-icon">⚡</div>
+                        <div class="rev-cta-text">
+                            <strong>Quick Revision</strong>
+                            <span>Revise any topic in 5 min</span>
+                        </div>
+                        <button class="rev-cta-btn" onclick="window.location.href='revision.html'">Start →</button>
+                    </div>
+
+                    <!-- TODAY'S PLAN -->
+                    <section class="plan-section">
+                        <h3 class="dash-section-title">🗓️ Today's Schedule</h3>
+                        <div class="sessions-list" id="sessions-list-dynamic">
+                            <!-- Populated by JS -->
+                        </div>
+                    </section>
+                </main>
+
+                <nav class="tab-bar">
+                    <div class="tab-item active"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg></div>
+                    <div class="tab-item" id="tab-step-3"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+                    <div class="tab-item" id="tab-step-2"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></div>
+                </nav>
+            </div>
+
+            <div class="navigation-bar">
+                <div class="nav-pill"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js" defer></script>
+    <div id="global-notification-container"></div>
+</body>
+</html>

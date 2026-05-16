@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Companion - Focus Session</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mock Android Frame -->
+        <div class="phone-frame session-mode">
+            <div class="status-bar">
+                <span class="time">6:30 PM</span>
+                <div class="icons">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,7H13V13H11V7M11,15H13V17H11V15Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L12,21L22.8,6.6C19.79,4.34 16.05,3 12,3Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16,20H8V6H16M16.67,4H15V2H9V4H7.33C6.6,4 6,4.6 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z"/></svg>
+                </div>
+            </div>
+
+            <header class="session-header">
+                <button class="back-btn" id="exit-session">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="header-center">
+                    <span class="session-subject-title">DSA – Unit 1</span>
+                </div>
+                <div class="header-right">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" opacity="0.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </header>
+
+            <main class="content session-content">
+                <div class="session-spacer"></div>
+                
+                <div class="timer-container">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="5" fill="transparent" r="90" cx="100" cy="100"/>
+                        <circle class="progress-ring__circle" stroke="url(#timer-gradient)" stroke-width="7" stroke-linecap="round" fill="transparent" r="90" cx="100" cy="100"/>
+                        <defs>
+                            <linearGradient id="timer-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#A855F7" />
+                                <stop offset="100%" stop-color="#3B82F6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="timer-display">
+                        <span id="countdown">01:30:00</span>
+                    </div>
+                </div>
+
+
+
+
+                <div class="session-status">
+                    <h2>Focus Session in Progress</h2>
+                    <p>Stay focused, you’re doing great.</p>
+                </div>
+
+                <div class="session-controls">
+                    <button class="btn-primary" id="end-session-btn">
+                        <span>End Session</span>
+                    </button>
+                    <button class="btn-pause" id="pause-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14,19H18V5H14M6,19H10V5H6V19Z"/></svg>
+                        <span>Pause</span>
+                    </button>
+                </div>
+            </main>
+
+            <!-- Completion Modal -->
+            <div class="modal-overlay" id="completion-modal">
+                <div class="modal-card">
+                    <div class="modal-icon">🎉</div>
+                    <h2>Session Complete</h2>
+                    <p>Ready to test what you’ve learned?</p>
+                    
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="test-now-btn">
+                            <span>Test Me Now</span>
+                        </button>
+                        
+                        <div class="reminder-section">
+                            <button class="btn-secondary" id="remind-later-btn">
+                                <span>Remind Me Later</span>
+                            </button>
+                            <div class="reminder-options" id="reminder-options">
+                                <button class="time-chip" data-time="5">5 min</button>
+                                <button class="time-chip" data-time="10">10 min</button>
+                                <button class="time-chip" data-time="15">15 min</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-skip" id="skip-btn">
+                            <span>Skip</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="navigation-bar" style="display: none;">
+                <div class="nav-pill"></div>
+            </div>
+
+        </div>
+    </div>
+    <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Syntax Check</title>
+</head>
+<body>
+    <h1>Testing app.js</h1>
+    <pre id="output"></pre>
+    <script>
+        fetch('app.js').then(res => res.text()).then(code => {
+            try {
+                // Wrap in a function to just check syntax, but eval will throw SyntaxError if parsing fails
+                new Function(code);
+                document.getElementById('output').textContent = "NO SYNTAX ERROR";
+                console.log("NO SYNTAX ERROR");
+            } catch (e) {
+                document.getElementById('output').textContent = "ERROR: " + e.message + "\n" + e.stack;
+                console.error("ERROR: ", e);
+            }
+        }).catch(err => {
+            document.getElementById('output').textContent = "FETCH ERROR: " + err;
+        });
+    </script>
+</body>
+</html>

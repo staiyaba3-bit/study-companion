@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Companion - Quick Revision</title>
+    <meta name="description" content="Revise any topic in 5 minutes with key concepts, exam questions, and a quick summary.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <div class="phone-frame revision-mode">
+
+            <div class="status-bar">
+                <span class="time" id="rev-clock">--:-- PM</span>
+                <div class="icons">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M11,7H13V13H11V7M11,15H13V17H11V15Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L12,21L22.8,6.6C19.79,4.34 16.05,3 12,3Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16,20H8V6H16M16.67,4H15V2H9V4H7.33C6.6,4 6,4.6 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z"/></svg>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <header class="rev-header">
+                <button class="back-btn" id="rev-back">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="rev-header-text">
+                    <h1>Quick Revision</h1>
+                    <p>Revise any topic in 5 minutes</p>
+                </div>
+                <div class="rev-badge">⚡ 5 min</div>
+            </header>
+
+            <!-- INPUT FORM -->
+            <div class="rev-form-wrap" id="rev-form-wrap">
+                <div class="rev-form-card">
+                    <div class="rev-form-group">
+                        <label for="rev-subject">Subject</label>
+                        <input type="text" id="rev-subject" class="rev-input" placeholder="e.g. Biology, DSA, Chemistry" autocomplete="off">
+                    </div>
+                    <div class="rev-form-group">
+                        <label for="rev-topic">Topic / Unit</label>
+                        <input type="text" id="rev-topic" class="rev-input" placeholder="e.g. Life Cycle, Arrays, Acids" autocomplete="off">
+                    </div>
+
+                    <!-- Quick-pick chips from saved subjects -->
+                    <div class="rev-quickpick" id="rev-quickpick" style="display:none;">
+                        <p class="rev-quickpick-label">Your subjects:</p>
+                        <div class="rev-chips" id="rev-chips"></div>
+                    </div>
+
+                    <button class="btn-primary" id="rev-generate-btn" disabled>
+                        <span>Generate Revision Notes</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- OUTPUT (hidden until generated) -->
+            <main class="content rev-content" id="rev-output" style="display:none;">
+
+                <!-- Title bar -->
+                <div class="rev-output-header" id="rev-output-header">
+                    <span class="rev-output-title" id="rev-output-title">Biology – Life Cycle</span>
+                    <button class="rev-reset-btn" id="rev-reset-btn">← New Topic</button>
+                </div>
+
+                <!-- KEY CONCEPTS -->
+                <section class="rev-card" id="rev-concepts-card">
+                    <div class="rev-card-header">
+                        <span class="rev-card-icon">🎯</span>
+                        <h2 class="rev-card-title">Key Concepts</h2>
+                        <span class="rev-card-count" id="rev-concepts-count">7 points</span>
+                    </div>
+                    <ul class="rev-bullet-list" id="rev-concepts-list"></ul>
+                </section>
+
+                <!-- IMPORTANT QUESTIONS -->
+                <section class="rev-card" id="rev-questions-card">
+                    <div class="rev-card-header">
+                        <span class="rev-card-icon">❓</span>
+                        <h2 class="rev-card-title">Likely Exam Questions</h2>
+                        <span class="rev-card-count" id="rev-qs-count">5 questions</span>
+                    </div>
+                    <ol class="rev-question-list" id="rev-questions-list"></ol>
+                </section>
+
+                <!-- QUICK SUMMARY -->
+                <section class="rev-card" id="rev-summary-card">
+                    <div class="rev-card-header">
+                        <span class="rev-card-icon">📝</span>
+                        <h2 class="rev-card-title">Quick Summary</h2>
+                    </div>
+                    <div class="rev-summary-text" id="rev-summary-text"></div>
+                </section>
+
+                <!-- ACTIONS -->
+                <div class="rev-action-row">
+                    <button class="btn-primary" id="rev-take-test-btn">
+                        <span>Take a Test on This</span>
+                    </button>
+                    <button class="btn-secondary rev-btn-sm" id="rev-back-dash-btn">
+                        <span>Back to Dashboard</span>
+                    </button>
+                </div>
+
+                <div style="height:30px;"></div>
+            </main>
+
+            <div class="navigation-bar">
+                <div class="nav-pill"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js" defer></script>
+</body>
+</html>
